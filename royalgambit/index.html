@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Royal Gambit: match-3 with chess pieces, for iPhone. Satranç taşlarıyla eşleştirme oyunu.">
+<title>Royal Gambit</title>
+<link rel="icon" href="img/icon.jpg">
+<style>
+body{margin:0;background:#123a9c;color:#fff;font:18px/1.6 -apple-system,system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:2rem 1.25rem 4rem;text-align:center}
+.icon{width:128px;height:128px;border-radius:28px}h1{margin:.75rem 0 0;font-size:2.5rem;line-height:1.1}h2{margin-top:2.5rem;font-size:1.4rem}
+.tag{font-size:1.3rem;font-weight:700;color:#ffe08a}a{color:#ffe08a}
+.get{display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#2f9e1f;color:#fff;font-weight:700;text-decoration:none}
+.shots{display:flex;gap:.75rem;margin:2rem 0}.shots img{width:calc((100% - 1.5rem)/3);height:auto;border-radius:14px}
+ul{list-style:none;padding:0}li{margin:.4rem 0}
+.switch button{background:none;border:1px solid #ffffff80;border-radius:999px;color:#fff;font:inherit;padding:.3rem 1rem;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<img class="icon" src="img/icon.jpg" alt="" width="128" height="128">
+<h1>Royal Gambit</h1>
+<p class="switch" hidden><button></button></p>
+<div lang="tr">
+<p class="tag">Mücevher eşleştir, satranç taşı kazan, şahını koru.</p>
+<p>Mücevherleri eşleştirip At, Fil, Kale ve Vezir kazan. Taşlarını satrançtaki gibi oynat, muhafızları geç, rakip şahı mat et.</p>
+<p><a class="get" href="https://apps.apple.com/app/id6848094703">App Store’dan indir</a></p>
+<div class="shots"><img src="img/tr1.jpg" alt="Oyun tahtası" width="462" height="1000" loading="lazy"><img src="img/tr2.jpg" alt="Taş kazanma" width="462" height="1000" loading="lazy"><img src="img/tr3.jpg" alt="Bölge haritaları" width="462" height="1000" loading="lazy"></div>
+<ul><li>Satranç taşlarıyla oynanan 160 bölüm</li><li>Beş bölge, onarılacak bir kale, her gün yeni bir satranç bulmacası</li><li>Klanlar ve haftalık sıralama</li><li>Ücretsiz oynanır. İsteğe bağlı satın alma ve ödüllü video vardır.</li></ul>
+<h2 id="destek">Yardım ve destek</h2>
+<p>Sorun, öneri veya satın alma için <a href="mailto:canberkvatansever1@gmail.com">canberkvatansever1@gmail.com</a> adresine yaz. Hesabını oyunda Ayarlar → Hesabımı sil ile silebilirsin.</p>
+<p><a href="gizlilik/">Gizlilik Politikası</a></p>
+</div>
+<div lang="en">
+<p class="tag">Match gems, win chess pieces, guard your king.</p>
+<p>Match gems to win Knights, Bishops, Rooks and Queens. Move them as in chess, get past the guards and checkmate the rival king.</p>
+<p><a class="get" href="https://apps.apple.com/app/id6848094703">Download on the App Store</a></p>
+<div class="shots"><img src="img/en1.jpg" alt="The board" width="462" height="1000" loading="lazy"><img src="img/en2.jpg" alt="Winning pieces" width="462" height="1000" loading="lazy"><img src="img/en3.jpg" alt="Region maps" width="462" height="1000" loading="lazy"></div>
+<ul><li>160 levels played with chess pieces</li><li>Five regions, a castle to repair and a new chess puzzle every day</li><li>Clans and a weekly ranking</li><li>Free to play. Optional purchases and rewarded videos.</li></ul>
+<h2 id="support">Help and support</h2>
+<p>For problems, ideas or purchases, write to <a href="mailto:canberkvatansever1@gmail.com">canberkvatansever1@gmail.com</a>. You can delete your account in the game under Settings → Delete my account.</p>
+<p><a href="privacy/">Privacy Policy</a></p>
+</div>
+</main>
+<script>
+// Both languages are in the page; show the reader's own.
+const parts=document.querySelectorAll('div[lang]'),box=document.querySelector('.switch'),button=box.firstChild;
+function show(l){document.documentElement.lang=l;parts.forEach(p=>p.hidden=p.lang!==l);button.textContent=l==='tr'?'English':'Türkçe';button.onclick=()=>show(l==='tr'?'en':'tr')}
+box.hidden=false;show(location.hash==='#support'?'en':location.hash==='#destek'||navigator.language.startsWith('tr')?'tr':'en');
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>
